@@ -1,0 +1,266 @@
+"""Central configuration for aspect keywords and synthetic seed sentences.
+
+Each aspect contains:
+- keywords: list of cues used to detect whether the aspect is mentioned.
+- positive/negative/neutral seed examples to bootstrap a Random Forest.
+
+The seeds intentionally cover variations of slang and informal wording so the
+model learns to generalize to noisy reviews.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Dict, List
+
+ASPECTS: List[str] = ["akomodasi", "transportasi", "kuliner", "atraksi"]
+
+
+@dataclass(frozen=True)
+class AspectSpec:
+    keywords: List[str]
+    positive_seeds: List[str]
+    negative_seeds: List[str]
+    neutral_seeds: List[str]
+    null_seeds: List[str]
+
+
+ASPECT_SPECS: Dict[str, AspectSpec] = {
+    "akomodasi": AspectSpec(
+        keywords=[
+            "akomodasi",
+            "fasilitas",
+            "fasilitas umum",
+            "fasilitasnya",
+            "fasilitas lengkap",
+            "toilet",
+            "kamar mandi",
+            "wc",
+            "mushola",
+            "kebersihan",
+            "bersih",
+            "kotor",
+            "layanan",
+            "service",
+            "pelayanan",
+            "staff",
+            "staf",
+            "petugas",
+            "glamping",
+            "penginapan",
+            "kamar",
+            "resort",
+            "harga tiket",
+            "harga masuk",
+            "harga fasilitas",
+            "harga layanan",
+            "parkir",
+        ],
+        positive_seeds=[
+            "pelayanan staff sangat ramah dan membantu",
+            "toilet bersih dan fasilitas umumnya terawat",
+            "penginapan nyaman dengan kamar rapi",
+            "harga tiket masuk masih wajar untuk fasilitas lengkap",
+            "mushola bersih dan tersedia perlengkapan sholat",
+            "fasilitas keluarga lengkap dan kebersihan terjaga",
+            "kamar glamping cozy banget dan bersih",
+            "area parkir luas dan ditata rapi oleh petugas",
+        ],
+        negative_seeds=[
+            "toilet jorok airnya mampet bikin kecewa",
+            "pelayanan staff lambat dan tidak ramah",
+            "fasilitas umum kotor banget semua lalat",
+            "kamar penginapan bau apek dan sprei kotor",
+            "harga tiket mahal banget tidak sesuai fasilitas",
+            "mushola kotor dan alat sholat berantakan",
+            "parkiran sempit berdebu dan tidak teratur",
+        ],
+        neutral_seeds=[
+            "pelayanan standar saja tidak istimewa",
+            "fasilitas umum tersedia lengkap tapi biasa saja",
+            "kebersihan kamar cukup baik meski tidak perfect",
+            "harga tiket normal sesuai brosur",
+            "staff cukup sigap namun masih bisa ditingkatkan",
+            "parkir tersedia meski harus sabar antri",
+        ],
+        null_seeds=[
+            "akses jalan menuju lokasi lancar tanpa macet",
+            "perjalanan naik ontang anting lumayan seru",
+            "pemandangan sunrise bikin lupa capek",
+            "kuliner di foodcourt enak enak banget",
+        ],
+    ),
+    "transportasi": AspectSpec(
+        keywords=[
+            "transportasi",
+            "jalan",
+            "jalanan",
+            "akses",
+            "akses jalan",
+            "aksesnya",
+            "akses kendaraan",
+            "kendaraan",
+            "mobil",
+            "motor",
+            "macet",
+            "kemacetan",
+            "parkir",
+            "parkiran",
+            "perjalanan",
+            "rute",
+            "jalan rusak",
+            "jalanan rusak",
+            "jalan berlubang",
+            "ontang anting",
+            "angkutan",
+            "travel",
+            "sopir",
+            "driver",
+            "tiketing",
+            "tiket transport",
+        ],
+        positive_seeds=[
+            "akses jalan sudah mulus dan mudah dijangkau mobil",
+            "parkiran luas jadi gampang cari tempat kendaraan",
+            "perjalanan pakai travel nyaman dan tepat waktu",
+            "route jelas ada papan penunjuk di setiap persimpangan",
+            "ontang anting ngebut tapi aman sopirnya ramah",
+            "macet minim karena jalur sudah diperlebar",
+        ],
+        negative_seeds=[
+            "jalan menuju lokasi rusak parah penuh lubang",
+            "akses kendaraan susah banget bikin stress",
+            "parkir sempit harus rebutan tempat",
+            "perjalanan macet total sampe berjam jam",
+            "ontang anting lama nunggu penumpang baru jalan",
+            "jalan beton banyak patahan bikin city car nyangkut",
+        ],
+        neutral_seeds=[
+            "akses jalan masih campuran aspal dan beton",
+            "perjalanan sekitar satu jam dari bandung",
+            "parkiran tersedia tapi harus jalan sedikit",
+            "ontang anting jadi satu satunya akses ke puncak",
+            "jalur cukup menanjak tapi masih aman",
+        ],
+        null_seeds=[
+            "makanan di resto lumayan enak dan murah",
+            "staff ticketing ramah banget",
+            "wahana baru bikin anak anak betah",
+        ],
+    ),
+    "kuliner": AspectSpec(
+        keywords=[
+            "kuliner",
+            "makanan",
+            "food",
+            "resto",
+            "restoran",
+            "cafe",
+            "kafe",
+            "warung",
+            "kopi",
+            "minuman",
+            "jajanan",
+            "foodcourt",
+            "variasi makanan",
+            "menu",
+            "harga makanan",
+            "rasa makanan",
+            "kulineran",
+            "kuliner nya",
+            "kulineran",
+        ],
+        positive_seeds=[
+            "makanan enak banget porsinya pas",
+            "menu kuliner variatif dan rasanya mantap",
+            "harga makanan masih masuk akal untuk rasa seenak ini",
+            "kopinya wangi dan minuman hangatnya juara",
+            "jajanan tradisional di foodcourt bikin nagih",
+            "pelayanan resto cepat dan ramah",
+        ],
+        negative_seeds=[
+            "harga makanannya mahal dan rasanya biasa",
+            "minuman dingin kehabisan es jadi ga segar",
+            "foodcourt kotor banyak lalat di makanan",
+            "pelayanan restoran lama padahal tidak ramai",
+            "porsi makanan terlalu sedikit untuk harga segitu",
+        ],
+        neutral_seeds=[
+            "menu makanan standar seperti tempat wisata lain",
+            "harga kuliner menengah sesuai list",
+            "foodcourt menyediakan banyak pilihan jajanan",
+            "rasa makanan lumayan cocok di lidah",
+        ],
+        null_seeds=[
+            "jalur tracking hanya 15 menit",
+            "pemandangan sunrise bikin terpesona",
+            "parkir luas dan gratis",
+        ],
+    ),
+    "atraksi": AspectSpec(
+        keywords=[
+            "atraksi",
+            "wahana",
+            "spot",
+            "spot foto",
+            "foto",
+            "pemandangan",
+            "view",
+            "sunrise",
+            "sunset",
+            "pemandangannya",
+            "suasana",
+            "atmosfer",
+            "atmosfir",
+            "atmosphere",
+            "kegiatan",
+            "aktivitas",
+            "kegiatan",
+            "hal unik",
+            "bianglala",
+            "flyng fox",
+            "flyingfox",
+            "sky bridge",
+            "skybridge",
+            "jalan kaki",
+            "tracking",
+            "trekking",
+            "trek",
+            "adrenalin",
+            "seru",
+            "glamping",
+            "minizoo",
+            "kebun teh",
+            "udara",
+            "sejuk",
+            "kabut",
+        ],
+        positive_seeds=[
+            "pemandangan sunrise cantik banget bikin speechless",
+            "wahana nimo eye seru dan aman",
+            "atmosfer lokasi tenang adem bikin betah",
+            "spot foto instagramable di setiap sudut",
+            "mini zoo lucu anak anak seneng",
+            "kegiatan trekking ringan tapi viewnya gokil",
+        ],
+        negative_seeds=[
+            "wahana sky bridge membosankan dan mahal",
+            "pemandangan tertutup kabut tebal jadi kecewa",
+            "atmosfer kurang nyaman karena terlalu ramai",
+            "spot foto bayar semua jadi males",
+            "mini zoo kurang terawat banyak kandang bau",
+            "antrian wahana panjang banget bikin kapok",
+        ],
+        neutral_seeds=[
+            "pemandangan kebun teh luas terlihat jelas",
+            "wahana yang tersedia cukup lengkap",
+            "suasana dingin berkabut khas pegunungan",
+            "spot foto cukup banyak tapi standar",
+            "kegiatan trekking sekitar 10 menit",
+        ],
+        null_seeds=[
+            "harga makanan di resto standar saja",
+            "akses jalan lumayan rusak",
+            "staff ticketing ramah dan membantu",
+        ],
+    ),
+}
