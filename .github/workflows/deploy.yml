@@ -9,8 +9,8 @@ permissions:
   contents: read
   packages: write
 
-env:
-  IMAGE_NAME: ${{ format('ghcr.io/{0}/ml-survey-wisata', toLower(github.repository_owner)) }}
+# IMAGE_NAME must use a lowercase owner (GHCR requires lowercase). Compute
+# it at runtime and export to GITHUB_ENV so subsequent steps can use it.
 
 jobs:
   build-test-publish:
@@ -25,6 +25,11 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
+
+      - name: Compute IMAGE_NAME (lowercase owner)
+        run: |
+          OWNER_LOWER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          echo "IMAGE_NAME=ghcr.io/${OWNER_LOWER}/ml-survey-wisata" >> $GITHUB_ENV
 
       - name: Set up Python
         uses: actions/setup-python@v5
