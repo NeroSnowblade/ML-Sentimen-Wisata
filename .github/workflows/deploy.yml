@@ -10,7 +10,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/ml-survey-wisata
+  IMAGE_NAME: ${{ format('ghcr.io/{0}/ml-survey-wisata', toLower(github.repository_owner)) }}
 
 jobs:
   build-test-publish:
