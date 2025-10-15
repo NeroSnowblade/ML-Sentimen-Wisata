@@ -12,6 +12,10 @@ RUN python -m pip install --upgrade pip \
 
 COPY . .
 
-EXPOSE 8000
+# expose a default port; most hosts provide $PORT at runtime (Railway, Fly.io, etc.)
+ENV PORT=8000
+EXPOSE ${PORT}
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Use sh -lc so $PORT is expanded and signals are forwarded correctly.
+# The command runs via exec to keep PID 1 behavior for proper signal handling.
+CMD ["sh", "-lc", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT}"]
